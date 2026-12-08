@@ -1,0 +1,34 @@
+---
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/research', label: 'Research' },
+  { href: '/experience', label: 'Experience' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="border-b border-line">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+    <a href="/" class="font-semibold tracking-tight">Gerald Catina</a>
+    <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            class:list={[
+              'transition-colors hover:text-accent',
+              (l.href === '/' ? path === '/' : path.startsWith(l.href))
+                ? 'text-ink'
+                : 'text-muted',
+            ]}
+          >
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
