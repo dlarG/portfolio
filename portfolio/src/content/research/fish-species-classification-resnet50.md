@@ -2,7 +2,15 @@
 title: "Leveraging ResNet-50 for Automated Image-Based Fish Species Classification"
 abstract: "This study explores the use of ResNet-50 for automated classification of 75 fish species using image data from FishBase. Through image preprocessing, data augmentation, and deep learning, the model achieved 87.79% validation accuracy, demonstrating the potential of computer vision for fish species identification."
 status: "published"
-authors: ["Gerald Catina"]
+authors:
+  [
+    "Gerald Catina",
+    "Jiesyl Mosot Mamites",
+    "Jannie Fleur Villar Orano",
+    "Gil Gabornes Dialogo",
+    "Jonah Flor Orano Maaghop",
+    "Rene Canega Radaza",
+  ]
 tech:
   [
     "Python",
@@ -234,11 +242,11 @@ Future research may explore the following improvements:
 ## 9. Publication Information
 
 - **Publication Status:** Published / Indexed
-- **Publication Venue:** <!-- Add actual journal or conference name -->
-- **Publication Year:** <!-- Add actual publication year -->
+- **Publication Venue:** ISMSI '26: Proceedings of the 2026 10th International Conference on Intelligent Systems, Metaheuristics & Swarm Intelligence
+- **Publication Year:** 25 September 2026
 - **DOI:** <!-- Add actual DOI -->
-- **Publication URL:** <!-- Add official publication or indexing link -->
-- **Authors:** <!-- Add the complete author list in the published order -->
+- **Publication URL:** https://dl.acm.org/doi/full/10.1145/3820820.3820856
+- **Authors:** Gerald Catina, Jiesyl Mosot Mamites, Jannie Fleur Villar Orano, Gil Gabornes Dialogo, Jonah Flor Orano Maaghop, Rene Canega Radaza
 
 ## 10. Gallery
 

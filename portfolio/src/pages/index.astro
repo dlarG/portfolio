@@ -3,6 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Gerald Catina',
+  jobTitle: 'Software Developer and Researcher',
+  url: Astro.site?.toString(),
+  worksFor: { '@type': 'CollegeOrUniversity', name: 'Southern Leyte State University' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Southern Leyte State University' },
+  sameAs: [
+    'https://github.com/dlarG',
+    'https://www.linkedin.com/in/gerald-catina-441393321/',
+  ],
+};
+
 const projects = (await getCollection('projects')).filter((p) => p.data.featured);
 ---
 
@@ -10,6 +24,8 @@ const projects = (await getCollection('projects')).filter((p) => p.data.featured
   title="Gerald Catina"
   description="Gerald Catina is a software developer and researcher building software that solves real-world problems."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
   <section class="mx-auto max-w-5xl px-6 py-20 sm:py-28">
     <p class="text-sm text-accent">Software Developer and Researcher</p>
     <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Gerald Catina</h1>

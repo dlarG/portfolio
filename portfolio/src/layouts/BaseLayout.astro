@@ -28,6 +28,7 @@ const fullTitle = title === 'Gerald Catina' ? title : `${title} | Gerald Catina`
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
+    <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col">
     <Header />

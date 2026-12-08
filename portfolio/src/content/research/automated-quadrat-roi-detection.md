@@ -2,7 +2,16 @@
 title: "An AI-based Approach for Automated Region-of-Interest Detection and Cropping in Underwater Coral Reef Quadrat Imagery"
 abstract: "This study presents a YOLO-based approach for automatically detecting and extracting standardized quadrat regions from underwater coral reef imagery. By automating region-of-interest identification and cropping, the approach aims to reduce manual preprocessing and provide consistent image inputs for subsequent coral segmentation and cover estimation."
 status: "published"
-authors: ["Gerald Catina"]
+authors:
+  [
+    "Gerald Catina",
+    "Jannie Fleur Villar Orano",
+    "Denissa Taneo Doron",
+    "Rinvee Escobidal Betonio",
+    "Jefferson Serano Itaok",
+    "Jonas Arcken Malaki Salac",
+    "Jerome Jack Oben Napala",
+  ]
 tech:
   [
     "Python",
@@ -183,11 +192,11 @@ Although the proposed approach demonstrates the potential of automated quadrat d
 <!-- Complete these details using the actual indexed publication record. -->
 
 - **Publication Status:** Published / Indexed
-- **Publication Venue:** <!-- Journal or conference name -->
-- **Publication Year:** <!-- Year of publication -->
+- **Publication Venue:** ISMSI '26: Proceedings of the 2026 10th International Conference on Intelligent Systems, Metaheuristics & Swarm Intelligence
+- **Publication Year:** 25 September 2026
 - **DOI:** <!-- DOI -->
-- **Publication URL:** <!-- Official publication or indexing link -->
-- **Authors:** <!-- Complete author list in the published order -->
+- **Publication URL:** https://dl.acm.org/doi/full/10.1145/3820820.3820857
+- **Authors:** Denissa Taneo Doron, Rinvee Escobidal Betonio, Gerald Catina, Jefferson Serrano Itaok, Jonas Arcken Malaki Salac, Jannie Fleur Villar Orano, Jerome Jack Oben Napala
 
 ## 10. Gallery
 
