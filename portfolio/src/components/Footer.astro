@@ -1,10 +1,15 @@
 ---
+import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-line">
-  <div class="mx-auto flex max-w-5xl flex-col gap-2 px-6 py-8 text-sm text-muted sm:flex-row sm:justify-between">
+<footer class="border-t border-white/10 bg-neutral-950 text-neutral-400">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
     <p>© {year} Gerald Catina</p>
-    <p>Built with Astro</p>
+    <ul class="flex gap-5">
+      <li><a href={site.github} class="transition-colors hover:text-white" rel="noopener">GitHub</a></li>
+      <li><a href={site.linkedin} class="transition-colors hover:text-white" rel="noopener">LinkedIn</a></li>
+      <li><a href={`mailto:${site.email}`} class="transition-colors hover:text-white">Email</a></li>
+    </ul>
   </div>
 </footer>

@@ -1,14 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../data/site';
 import { experience } from '../data/experience';
 import { achievements } from '../data/achievements';
 
-const research = (await getCollection('research')).filter((r) => r.data.featured);
+const featuredProjects = (await getCollection('projects')).filter((p) => p.data.featured);
+const featuredResearch = (await getCollection('research')).filter((r) => r.data.featured);
 const current = experience[0];
 
+const focus = [
+  {
+    title: 'Full-stack and backend development',
+    text: 'Web applications and APIs built with React, FastAPI, Laravel, and PostgreSQL.',
+  },
+  {
+    title: 'AI and computer vision',
+    text: 'Deep learning, OCR, and image-based systems, from fish species classification to coral-cover estimation.',
+  },
+  {
+    title: 'Applied research',
+    text: "Research that turns technology into practical tools, including work published at ISMSI '26.",
+  },
+];
+
+const stack = [
+  'Python', 'JavaScript', 'React', 'FastAPI', 'Flask',
+  'Laravel', 'PostgreSQL', 'PostGIS', 'MySQL',
+];
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -23,8 +45,6 @@ const personSchema = {
     'https://www.linkedin.com/in/gerald-catina-441393321/',
   ],
 };
-
-const projects = (await getCollection('projects')).filter((p) => p.data.featured);
 ---
 
 <BaseLayout
@@ -33,46 +53,90 @@ const projects = (await getCollection('projects')).filter((p) => p.data.featured
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
-  <section class="mx-auto max-w-5xl px-6 py-20 sm:py-28">
-    <p class="text-sm text-accent">Software Developer and Researcher</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">Gerald Catina</h1>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-      Building software that solves real-world problems.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-4 text-sm">
-		<a href="/projects" class="rounded-md bg-ink px-4 py-2 text-white transition-opacity hover:opacity-85">View projects</a>
-		<a href="/contact" class="rounded-md border border-line px-4 py-2 transition-colors hover:border-accent">Get in touch</a>
-		<a href={site.cv} class="rounded-md border border-line px-4 py-2 transition-colors hover:border-accent">Download CV</a>
-	</div>
+  <Hero />
+
+  <!-- What I do -->
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <SectionHeading eyebrow="What I do" title="Software, AI, and research" href="/about" linkLabel="About me" />
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {focus.map((f) => (
+        <div class="rounded-xl border border-line bg-white p-6">
+          <h3 class="font-semibold tracking-tight">{f.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{f.text}</p>
+        </div>
+      ))}
+    </div>
+    <ul class="mt-8 flex flex-wrap gap-2">
+      {stack.map((s) => (
+        <li class="rounded-full border border-line px-3 py-1 text-sm text-muted">{s}</li>
+      ))}
+    </ul>
   </section>
 
-  <section class="mx-auto max-w-5xl px-6 pb-20">
-  <h2 class="text-xl font-semibold tracking-tight">Selected research</h2>
-  <div class="mt-6 divide-y divide-line border-y border-line">
-    {research.map((r) => (
-      <a href={`/research/${r.id}`} class="group block py-5">
-        <span class="rounded-full border border-line px-2.5 py-0.5 text-xs capitalize text-muted">{r.data.status}</span>
-        <h3 class="mt-3 font-semibold tracking-tight group-hover:text-accent">{r.data.title}</h3>
-      </a>
-    ))}
-  </div>
-</section>
+  <!-- Featured projects -->
+  <section class="mx-auto max-w-6xl px-6 pb-20">
+    <SectionHeading eyebrow="Work" title="Featured projects" href="/projects" />
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {featuredProjects.map((p) => (
+        <ProjectCard id={p.id} title={p.data.title} summary={p.data.summary} tech={p.data.tech} />
+      ))}
+    </div>
+  </section>
 
-<section class="mx-auto max-w-5xl px-6 pb-20">
-  <h2 class="text-xl font-semibold tracking-tight">Experience</h2>
-  <p class="mt-4 text-muted">
-    {current.role}, {current.org}.
-    <a href="/experience" class="text-accent hover:underline">Full experience →</a>
-  </p>
-</section>
+  <!-- Selected research -->
+  <section class="mx-auto max-w-6xl px-6 pb-20">
+    <SectionHeading eyebrow="Research" title="Selected research" href="/research" />
+    <div class="mt-8 divide-y divide-line overflow-hidden rounded-xl border border-line bg-white">
+      {featuredResearch.map((r) => (
+        <a href={`/research/${r.id}`} class="group flex items-start justify-between gap-6 p-6 transition-colors hover:bg-neutral-50">
+          <div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs capitalize text-muted">{r.data.status}</span>
+              {r.data.venue && <span class="text-xs text-muted">{r.data.venue}</span>}
+            </div>
+            <h3 class="mt-3 font-semibold tracking-tight group-hover:text-accent">{r.data.title}</h3>
+          </div>
+          <span class="mt-1 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
 
-<section class="mx-auto max-w-5xl px-6 pb-24">
-  <h2 class="text-xl font-semibold tracking-tight">Achievements</h2>
-  <ul class="mt-6 space-y-2 text-sm">
-    {achievements.map((a) => (
-      <li><span class="font-medium">{a.title}</span> <span class="text-muted">· {a.result}</span></li>
-    ))}
-  </ul>
-  <a href="/achievements" class="mt-4 inline-block text-sm text-accent hover:underline">All achievements →</a>
-</section>
+  <!-- Experience -->
+  <section class="mx-auto max-w-6xl px-6 pb-20">
+    <SectionHeading eyebrow="Experience" title="Where I work" href="/experience" linkLabel="Full experience" />
+    <div class="mt-8 rounded-xl border border-line bg-white p-6">
+      <p class="text-sm text-muted">{current.period}</p>
+      <h3 class="mt-1 text-lg font-semibold tracking-tight">{current.role}</h3>
+      <p class="text-muted">{current.org}</p>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="mx-auto max-w-6xl px-6 pb-20">
+    <SectionHeading eyebrow="Recognition" title="Achievements" href="/achievements" />
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {achievements.map((a) => (
+        <div class="rounded-xl border border-line bg-white p-5">
+          <p class="text-xs text-muted">{a.category}{a.year && ` · ${a.year}`}</p>
+          <h3 class="mt-2 text-sm font-semibold tracking-tight">{a.title}</h3>
+          <p class="mt-1 text-sm text-accent">{a.result}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Call to action -->
+  <section class="mx-auto max-w-6xl px-6 pb-24">
+    <div class="rounded-2xl bg-neutral-950 px-8 py-14 text-center text-white sm:px-16">
+      <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Let's build something useful.</h2>
+      <p class="mx-auto mt-3 max-w-xl text-neutral-400">
+        Interested in working together or want to talk about a project? I'd like to hear from you.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3 text-sm font-medium">
+        <a href="/contact" class="rounded-full bg-white px-6 py-3 text-neutral-950 transition-opacity hover:opacity-85">Get in Touch</a>
+        <a href={site.cv} target="_blank" rel="noopener" class="rounded-full border border-white/20 px-6 py-3 transition-colors hover:border-white/50">View CV</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
