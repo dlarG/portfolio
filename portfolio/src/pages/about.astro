@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const interests = [
+  'Full-stack web development',
+  'Backend development and API engineering',
+  'Artificial intelligence and machine learning',
+  'Computer vision and deep learning',
+  'Optical character recognition (OCR)',
+  'Geospatial information systems (GIS)',
+];
+---
+
+<BaseLayout
+  title="About"
+  description="About Gerald Catina: an Information Technology graduate and faculty member at Southern Leyte State University working in software development and research."
+>
+  <section class="mx-auto max-w-3xl px-6 py-16">
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">About</h1>
+
+    <div class="prose prose-neutral mt-8 max-w-none prose-a:text-accent prose-headings:tracking-tight">
+      <p>
+        I'm a software developer and researcher, and an Information Technology graduate of
+        Southern Leyte State University (SLSU). I currently work as a Contract of Service
+        faculty member at SLSU, where I combine teaching with technical and research work.
+      </p>
+
+      <h2>What I work on</h2>
+      <p>
+        My work spans web applications, backend systems, and applied AI. I'm drawn to problems
+        where software can make a practical difference, whether that's document processing with
+        OCR, computer vision for coral-cover estimation, or tools that reduce repetitive
+        administrative work.
+      </p>
+      <ul>
+        {interests.map((i) => <li>{i}</li>)}
+      </ul>
+
+      <h2>How I build</h2>
+      <p>
+        I aim for software that is fast, usable, and easy to maintain. I avoid unnecessary
+        complexity, keep frontend and backend responsibilities separate, and reuse components
+        where it makes sense.
+      </p>
+
+      <h2>Research</h2>
+      <p>
+        I'm interested in applying deep learning and computer vision to real-world problems.
+        You can read about my work on the <a href="/research">research page</a>.
+      </p>
+
+      <h2>Goals</h2>
+      <p>
+        I'm looking to grow as a software developer, with an interest in opportunities in
+        Manila and other professional environments where I can build useful software and keep
+        doing applied research.
+      </p>
+
+      <p>
+        Want to talk? <a href="/contact">Get in touch</a> or
+        <a href={site.cv}>download my CV</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

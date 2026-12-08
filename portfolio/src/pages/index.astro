@@ -2,6 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+import { experience } from '../data/experience';
+import { achievements } from '../data/achievements';
+
+const research = (await getCollection('research')).filter((r) => r.data.featured);
+const current = experience[0];
+
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -32,18 +39,40 @@ const projects = (await getCollection('projects')).filter((p) => p.data.featured
     <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
       Building software that solves real-world problems.
     </p>
-    <div class="mt-8 flex gap-4 text-sm">
-      <a href="/projects" class="rounded-md bg-ink px-4 py-2 text-white transition-opacity hover:opacity-85">View projects</a>
-      <a href="/contact" class="rounded-md border border-line px-4 py-2 transition-colors hover:border-accent">Get in touch</a>
-    </div>
+    <div class="mt-8 flex flex-wrap gap-4 text-sm">
+		<a href="/projects" class="rounded-md bg-ink px-4 py-2 text-white transition-opacity hover:opacity-85">View projects</a>
+		<a href="/contact" class="rounded-md border border-line px-4 py-2 transition-colors hover:border-accent">Get in touch</a>
+		<a href={site.cv} class="rounded-md border border-line px-4 py-2 transition-colors hover:border-accent">Download CV</a>
+	</div>
   </section>
 
   <section class="mx-auto max-w-5xl px-6 pb-20">
-    <h2 class="text-xl font-semibold tracking-tight">Featured projects</h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2">
-      {projects.map((p) => (
-        <ProjectCard id={p.id} title={p.data.title} summary={p.data.summary} tech={p.data.tech} />
-      ))}
-    </div>
-  </section>
+  <h2 class="text-xl font-semibold tracking-tight">Selected research</h2>
+  <div class="mt-6 divide-y divide-line border-y border-line">
+    {research.map((r) => (
+      <a href={`/research/${r.id}`} class="group block py-5">
+        <span class="rounded-full border border-line px-2.5 py-0.5 text-xs capitalize text-muted">{r.data.status}</span>
+        <h3 class="mt-3 font-semibold tracking-tight group-hover:text-accent">{r.data.title}</h3>
+      </a>
+    ))}
+  </div>
+</section>
+
+<section class="mx-auto max-w-5xl px-6 pb-20">
+  <h2 class="text-xl font-semibold tracking-tight">Experience</h2>
+  <p class="mt-4 text-muted">
+    {current.role}, {current.org}.
+    <a href="/experience" class="text-accent hover:underline">Full experience →</a>
+  </p>
+</section>
+
+<section class="mx-auto max-w-5xl px-6 pb-24">
+  <h2 class="text-xl font-semibold tracking-tight">Achievements</h2>
+  <ul class="mt-6 space-y-2 text-sm">
+    {achievements.map((a) => (
+      <li><span class="font-medium">{a.title}</span> <span class="text-muted">· {a.result}</span></li>
+    ))}
+  </ul>
+  <a href="/achievements" class="mt-4 inline-block text-sm text-accent hover:underline">All achievements →</a>
+</section>
 </BaseLayout>
