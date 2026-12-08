@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const research = await getCollection('research');
+  return research.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, abstract, status, authors, tech, venue, doi } = entry.data;
+
+const statusLabel = {
+  published: 'Published',
+  accepted: 'Accepted',
+  submitted: 'Submitted',
+  ongoing: 'Ongoing',
+} as const;
+---
+
+<BaseLayout title={title} description={abstract}>
+  <article class="mx-auto max-w-3xl px-6 py-16">
+    <a href="/research" class="text-sm text-muted transition-colors hover:text-accent">← All research</a>
+
+    <div class="mt-6 flex items-center gap-3">
+      <span class="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted">{statusLabel[status]}</span>
+      {venue && <span class="text-xs text-muted">{venue}</span>}
+    </div>
+
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-3 text-sm text-muted">{authors.join(', ')}</p>
+    <p class="mt-6 text-lg leading-relaxed text-muted">{abstract}</p>
+
+    {tech.length > 0 && (
+      <ul class="mt-6 flex flex-wrap gap-2">
+        {tech.map((t) => (
+          <li class="rounded-full border border-line px-3 py-1 text-xs text-muted">{t}</li>
+        ))}
+      </ul>
+    )}
+
+    {doi && <a href={doi} class="mt-6 inline-block text-sm text-accent hover:underline" rel="noopener">DOI / publication link</a>}
+
+    <div class="prose prose-neutral mt-10 max-w-none prose-a:text-accent prose-headings:tracking-tight">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

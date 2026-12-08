@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+
+const groups = [
+  { key: 'professional', label: 'Professional / Institutional' },
+  { key: 'independent', label: 'Independent / Sideline' },
+  { key: 'research', label: 'Research and Development' },
+  { key: 'community', label: 'Community Extension' },
+] as const;
+---
+
+<BaseLayout
+  title="Projects"
+  description="Software projects and case studies by Gerald Catina, from OCR document processing to AI-assisted reporting and computer vision."
+>
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Projects</h1>
+    <p class="mt-4 max-w-2xl text-muted">
+      Case studies covering the problem, my role, the architecture, and the results.
+    </p>
+
+    {groups.map((g) => {
+      const items = projects.filter((p) => p.data.category === g.key);
+      return items.length > 0 && (
+        <div class="mt-12">
+          <h2 class="text-sm font-medium uppercase tracking-wide text-muted">{g.label}</h2>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            {items.map((p) => (
+              <ProjectCard id={p.id} title={p.data.title} summary={p.data.summary} tech={p.data.tech} />
+            ))}
+          </div>
+        </div>
+      );
+    })}
+  </section>
+</BaseLayout>

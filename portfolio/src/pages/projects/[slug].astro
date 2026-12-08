@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, tech, github, demo } = entry.data;
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="mx-auto max-w-3xl px-6 py-16">
+    <a href="/projects" class="text-sm text-muted transition-colors hover:text-accent">← All projects</a>
+
+    <h1 class="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">{summary}</p>
+
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {tech.map((t) => (
+        <li class="rounded-full border border-line px-3 py-1 text-xs text-muted">{t}</li>
+      ))}
+    </ul>
+
+    {(github || demo) && (
+      <div class="mt-6 flex gap-4 text-sm">
+        {github && <a href={github} class="text-accent hover:underline" rel="noopener">GitHub</a>}
+        {demo && <a href={demo} class="text-accent hover:underline" rel="noopener">Live demo</a>}
+      </div>
+    )}
+
+    <div class="prose prose-neutral mt-10 max-w-none prose-a:text-accent prose-headings:tracking-tight">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
